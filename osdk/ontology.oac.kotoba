@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-bra
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bramarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-bra")
+  (:iri-base "https://itonami.cloud/ns/bra-market-entry-compliance#")
+
+  (class :bra-market-entry-compliance/RegisteredEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:bra-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bra-market-entry-compliance/entityId)
+    (:required [:bra-market-entry-compliance/entityId :bra-market-entry-compliance/cnpj :bra-market-entry-compliance/razaoSocial :bra-market-entry-compliance/iso3166Code :bra-market-entry-compliance/registrationDate :bra-market-entry-compliance/cnpjVerified :bra-market-entry-compliance/smePreferentialEligible])
+    (:invariant "Every RegisteredEntity must have a non-empty cnpj and iso3166Code equal to 'BRA'; cnpjVerified must be true before any MarketEntryPhase can")
+    (:meaning "Establishes and validates the legal identity of a market-entry participant via CNPJ and ISO3166-BRA jurisdiction."))
+
+  (class :bra-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:bra-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bra-market-entry-compliance/provisionId)
+    (:required [:bra-market-entry-compliance/provisionId :bra-market-entry-compliance/statuteCode :bra-market-entry-compliance/articleNumber :bra-market-entry-compliance/provisionText :bra-market-entry-compliance/sourceUrl :bra-market-entry-compliance/retrievedAt :bra-market-entry-compliance/isBinding :bra-market-entry-compliance/entityId])
+    (:invariant "Every StatuteProvision must have a sourceUrl and retrievedAt timestamp; provisions without a sourceUrl are invalid and must not be linked to")
+    (:meaning "Ensures that all market-entry obligations derive from cited, fetched statute provisions with provenance."))
+
+  (class :bra-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bra-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bra-market-entry-compliance/catalogEntryId)
+    (:required [:bra-market-entry-compliance/catalogEntryId :bra-market-entry-compliance/category :bra-market-entry-compliance/namePtBr :bra-market-entry-compliance/nameEnUs :bra-market-entry-compliance/sourceUrl :bra-market-entry-compliance/retrievedAt :bra-market-entry-compliance/summary :bra-market-entry-compliance/provisionId])
+    (:invariant "Every CultureCatalogEntry must have hasSpecBasis=true and a non-empty sourceUrl; entries without spec-basis must never be fabricated or regi")
+    (:meaning "Guarantees that culture catalog entries cite only sources that were actually fetched and read."))
+
+  (class :bra-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:bra-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bra-market-entry-compliance/phaseId)
+    (:required [:bra-market-entry-compliance/phaseId :bra-market-entry-compliance/phaseName :bra-market-entry-compliance/status :bra-market-entry-compliance/startedAt :bra-market-entry-compliance/completedAt :bra-market-entry-compliance/governorDecision :bra-market-entry-compliance/entityId])
+    (:invariant "A MarketEntryPhase cannot transition to 'completed' unless its governorDecision is non-empty and the associated RegisteredEntity has cnpjVer")
+    (:meaning "Coordinates the market-entry lifecycle through governor decisions that gate phase transitions."))
+
+  (class :bra-market-entry-compliance/ComplianceRegistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:bra-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bra-market-entry-compliance/recordId)
+    (:required [:bra-market-entry-compliance/recordId :bra-market-entry-compliance/obligationType :bra-market-entry-compliance/deadline :bra-market-entry-compliance/fulfilled :bra-market-entry-compliance/auditLedgerHash :bra-market-entry-compliance/lastModifiedAt :bra-market-entry-compliance/entityId])
+    (:invariant "Every ComplianceRegistryRecord mutation must produce a new auditLedgerHash; records with a null or empty auditLedgerHash are considered un-a")
+    (:meaning "Maintains an immutable, hash-chained audit trail for all compliance obligations and registry mutations."))
+
+  (class :bra-market-entry-compliance/MarketEntrySimScenario
+    (:extends [:kotoba/Resource])
+    (:implements [:bra-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bra-market-entry-compliance/scenarioId)
+    (:required [:bra-market-entry-compliance/scenarioId :bra-market-entry-compliance/scenarioName :bra-market-entry-compliance/simulatedEntities :bra-market-entry-compliance/outcomeProbability :bra-market-entry-compliance/crossBorderFrictionScore :bra-market-entry-compliance/phaseId])
+    (:invariant "A MarketEntrySimScenario must have simulatedEntities > 0 and outcomeProbability in [0.0, 1.0]; scenarios referencing phases without a comple")
+    (:meaning "Ensures that market-entry simulations reflect realistic compliance and regulatory conditions."))
+
+  (relation :bra-market-entry-compliance/entityStatuteProvision
+    (:from :bra-market-entry-compliance/RegisteredEntity)
+    (:to :bra-market-entry-compliance/StatuteProvision)
+    (:foreign-key :bra-market-entry-compliance/entityId))
+
+  (relation :bra-market-entry-compliance/entityMarketEntryPhase
+    (:from :bra-market-entry-compliance/RegisteredEntity)
+    (:to :bra-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :bra-market-entry-compliance/entityId))
+
+  (relation :bra-market-entry-compliance/entityComplianceRecord
+    (:from :bra-market-entry-compliance/RegisteredEntity)
+    (:to :bra-market-entry-compliance/ComplianceRegistryRecord)
+    (:foreign-key :bra-market-entry-compliance/entityId))
+
+  (relation :bra-market-entry-compliance/statuteProvisionCultureEntry
+    (:from :bra-market-entry-compliance/StatuteProvision)
+    (:to :bra-market-entry-compliance/CultureCatalogEntry)
+    (:foreign-key :bra-market-entry-compliance/provisionId))
+
+  (relation :bra-market-entry-compliance/marketEntryPhaseSimScenario
+    (:from :bra-market-entry-compliance/MarketEntryPhase)
+    (:to :bra-market-entry-compliance/MarketEntrySimScenario)
+    (:foreign-key :bra-market-entry-compliance/phaseId))
+
+  (action :bra-market-entry-compliance/verify-cnpj-tax-identity
+    (:target :bra-market-entry-compliance/RegisteredEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify the CNPJ of a registered entity against Receita Federal records and update the cnpjVerified flag."))
+
+  (action :bra-market-entry-compliance/advance-market-entry-phase
+    (:target :bra-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance the market-entry phase to the next stage, recording the governor decision and completion timestamp."))
+
+  (action :bra-market-entry-compliance/fulfill-compliance-obligation
+    (:target :bra-market-entry-compliance/ComplianceRegistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a compliance obligation as fulfilled and append the audit ledger entry with its hash."))
+
+  (action :bra-market-entry-compliance/register-culture-catalog-entry
+    (:target :bra-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new culture catalog entry with mandatory source URL and retrieved-at provenance; reject if no spec-basis exists."))
+
+  (action :bra-market-entry-compliance/run-market-entry-simulation
+    (:target :bra-market-entry-compliance/MarketEntrySimScenario)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a market-entry simulation scenario and compute the outcome probability and cross-border friction score."))
+
+)
