@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
+import type { Iso3166BraSchemeEntry } from './Iso3166BraSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntrySimScenario {
+export namespace Iso3166BraReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crossBorderFrictionScore'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outcomeProbability'
-    | 'phaseId'
-    | 'scenarioId'
-    | 'scenarioName'
-    | 'simulatedEntities'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly simulatedPhase: $SingleLinkAccessor<MarketEntryPhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BraSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CrossBorderFrictionScore'
+     *   display name: 'CreatedAt'
      */
-    readonly crossBorderFrictionScore: $PropType['double'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace MarketEntrySimScenario {
     /**
      *   property status: active
      *
-     *   display name: 'OutcomeProbability'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcomeProbability: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scenarioId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioName'
+     *   display name: 'RootCid'
      */
-    readonly scenarioName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SimulatedEntities'
+     *   display name: 'SchemeEntryId'
      */
-    readonly simulatedEntities: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace MarketEntrySimScenario {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntrySimScenario, MarketEntrySimScenario.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BraReceipt, Iso3166BraReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntrySimScenario.Props = keyof MarketEntrySimScenario.Props,
-  > = $Osdk.Instance<MarketEntrySimScenario, OPTIONS, K>;
+    K extends keyof Iso3166BraReceipt.Props = keyof Iso3166BraReceipt.Props,
+  > = $Osdk.Instance<Iso3166BraReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntrySimScenario.Props = keyof MarketEntrySimScenario.Props,
+    K extends keyof Iso3166BraReceipt.Props = keyof Iso3166BraReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntrySimScenario extends $ObjectTypeDefinition {
+export interface Iso3166BraReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntrySimScenario';
-  primaryKeyApiName: 'scenarioId';
+  apiName: 'Iso3166BraReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntrySimScenario.ObjectSet;
-    props: MarketEntrySimScenario.Props;
-    linksType: MarketEntrySimScenario.Links;
-    strictProps: MarketEntrySimScenario.StrictProps;
-    requiredProps: 'scenarioId';
-    apiName: 'MarketEntrySimScenario';
-    description: 'A simulation scenario used to model market-entry outcomes under different compliance and regulatory conditions.';
-    displayName: 'Market-Entry Simulation Scenario';
+    objectSet: Iso3166BraReceipt.ObjectSet;
+    props: Iso3166BraReceipt.Props;
+    linksType: Iso3166BraReceipt.Links;
+    strictProps: Iso3166BraReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166BraReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-BRA.';
+    displayName: 'ISO3166-BRA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface MarketEntrySimScenario extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      simulatedPhase: $ObjectMetadata.Link<MarketEntryPhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BraSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scenarioId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrossBorderFrictionScore'
-       */
-      crossBorderFrictionScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface MarketEntrySimScenario extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutcomeProbability'
+       *   display name: 'OntologyVerificationState'
        */
-      outcomeProbability: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ReceiptId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scenarioId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioName'
+       *   display name: 'RootCid'
        */
-      scenarioName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimulatedEntities'
+       *   display name: 'SchemeEntryId'
        */
-      simulatedEntities: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface MarketEntrySimScenario extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntrySimScenario';
+    rid: 'ri.Iso3166BraReceipt';
     status: 'ACTIVE';
-    titleProperty: 'scenarioId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntrySimScenario = {
+export const Iso3166BraReceipt = {
   type: 'object',
-  apiName: 'MarketEntrySimScenario',
+  apiName: 'Iso3166BraReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scenarioId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntrySimScenario',
+    rid: 'ri.Iso3166BraReceipt',
   },
-} satisfies MarketEntrySimScenario & { internalDoNotUseMetadata: { rid: string } } as MarketEntrySimScenario;
+} satisfies Iso3166BraReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166BraReceipt;
