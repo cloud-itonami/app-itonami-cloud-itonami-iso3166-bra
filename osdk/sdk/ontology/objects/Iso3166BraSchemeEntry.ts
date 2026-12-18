@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteProvision } from './StatuteProvision.js';
+import type { Iso3166BraConceptNode } from './Iso3166BraConceptNode.js';
+import type { Iso3166BraReceipt } from './Iso3166BraReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CultureCatalogEntry {
+export namespace Iso3166BraSchemeEntry {
   export type PropertyKeys =
-    | 'catalogEntryId'
-    | 'category'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nameEnUs'
-    | 'namePtBr'
-    | 'provisionId'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'summary'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencingProvisions: $SingleLinkAccessor<StatuteProvision>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166BraConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166BraReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly catalogEntryId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,39 +88,33 @@ export namespace CultureCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'NameEnUs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nameEnUs: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NamePtBr'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly namePtBr: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'RevisionLabel'
      */
-    readonly provisionId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'SchemeCode'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Summary'
-     */
-    readonly summary: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -124,35 +130,35 @@ export namespace CultureCatalogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CultureCatalogEntry, CultureCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BraSchemeEntry, Iso3166BraSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureCatalogEntry.Props = keyof CultureCatalogEntry.Props,
-  > = $Osdk.Instance<CultureCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166BraSchemeEntry.Props = keyof Iso3166BraSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166BraSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureCatalogEntry.Props = keyof CultureCatalogEntry.Props,
+    K extends keyof Iso3166BraSchemeEntry.Props = keyof Iso3166BraSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CultureCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166BraSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CultureCatalogEntry';
-  primaryKeyApiName: 'catalogEntryId';
+  apiName: 'Iso3166BraSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CultureCatalogEntry.ObjectSet;
-    props: CultureCatalogEntry.Props;
-    linksType: CultureCatalogEntry.Links;
-    strictProps: CultureCatalogEntry.StrictProps;
-    requiredProps: 'catalogEntryId';
-    apiName: 'CultureCatalogEntry';
-    description: 'A single entry in the national regional-culture catalog for Brazil, covering dishes, crafts, festivals, and heritage.';
-    displayName: 'Culture Catalog Entry';
+    objectSet: Iso3166BraSchemeEntry.ObjectSet;
+    props: Iso3166BraSchemeEntry.Props;
+    linksType: Iso3166BraSchemeEntry.Links;
+    strictProps: Iso3166BraSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166BraSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-BRA).';
+    displayName: 'ISO3166-BRA Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +166,39 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingProvisions: $ObjectMetadata.Link<StatuteProvision, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166BraConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166BraReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'catalogEntryId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalParentScheme'
        */
-      catalogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +226,33 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NameEnUs'
+       *   display name: 'OntologyVerificationState'
        */
-      nameEnUs: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NamePtBr'
+       *   display name: 'RepositoryAnchorId'
        */
-      namePtBr: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'RevisionLabel'
        */
-      provisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'SchemeCode'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'SchemeEntryId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Summary'
-       */
-      summary: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +266,21 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CultureCatalogEntry';
+    rid: 'ri.Iso3166BraSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'catalogEntryId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CultureCatalogEntry = {
+export const Iso3166BraSchemeEntry = {
   type: 'object',
-  apiName: 'CultureCatalogEntry',
+  apiName: 'Iso3166BraSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'catalogEntryId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CultureCatalogEntry',
+    rid: 'ri.Iso3166BraSchemeEntry',
   },
-} satisfies CultureCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as CultureCatalogEntry;
+} satisfies Iso3166BraSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166BraSchemeEntry;
